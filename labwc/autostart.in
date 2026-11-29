@@ -1,0 +1,27 @@
+# Nought on labwc - run by labwc at startup, never by GNOME.
+ROOT="@ROOT@"
+
+# Portals need to find this display. Only the variables every session sets
+# for itself: the theme ones (GTK_THEME, QT_QPA_PLATFORMTHEME, FONTCONFIG_FILE)
+# are kept out of the systemd user environment on purpose, since it can
+# outlive this session and would carry them into a GNOME login.
+dbus-update-activation-environment --systemd \
+    WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE XDG_SESSION_DESKTOP \
+    >/dev/null 2>&1
+
+gnome-keyring-daemon --start --components=secrets >/dev/null 2>&1 &
+
+# Laptop panel scale (1 = 100%, 1.25 = 125%, 1.5 = 150%). labwc has no
+# output settings of its own, so it is applied here at login. To try a
+# value live: wlr-randr --output eDP-1 --scale 1.5
+PANEL_SCALE=1.25
+for out in $(wlr-randr --json 2>/dev/null | jq -r '.[] | select(.enabled) | .name | select(test("^(eDP|LVDS|DSI)"))'); do
+    wlr-randr --output "$out" --scale "$PANEL_SCALE"
+done
+
+# The shell: bar, dock, launcher, notifications, polkit, lock, wallpaper.
+# It also starts swayidle itself (Settings > Interface > Idle).
+pgrep -x qs >/dev/null || qs -p "$ROOT/quickshell/nothing" >/dev/null 2>&1 &
+
+"$ROOT/scripts/ensure-cliphist.sh" >/dev/null 2>&1 &
+"$ROOT/scripts/lock-watch.sh" >/dev/null 2>&1 &

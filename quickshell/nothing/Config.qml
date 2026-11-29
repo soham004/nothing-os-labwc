@@ -127,6 +127,7 @@ Singleton {
     // ── Dock and workspaces ───────────────────────────────────────────
     property alias dockAutoHide: a.dockAutoHide
     property alias dockHideDelay: a.dockHideDelay
+    property alias dockSize: a.dockSize
     property alias workspaceCount: a.workspaceCount
     property alias workspaceStyle: a.workspaceStyle
     property alias workspaceRows: a.workspaceRows
@@ -985,6 +986,7 @@ Singleton {
 
         a.dockAutoHide = true;
         a.dockHideDelay = 700;
+        a.dockSize = 1.4;
         a.dockApps = ["firefox", "kitty", "org.kde.dolphin", "spotify", "com.google.Chrome"];
 
         a.workspaceStyle = "japanese";
@@ -1370,6 +1372,7 @@ Singleton {
             // this machine, so a missing entry is ignored instead of a dead icon.
             property bool dockAutoHide: true
             property int  dockHideDelay: 700   // grace ms after the pointer leaves
+            property real dockSize: 1.4        // the dock alone, on top of scale (1 = original)
 
             // arabic | roman | japanese
             property string workspaceStyle: "japanese"

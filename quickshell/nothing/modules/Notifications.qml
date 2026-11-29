@@ -18,7 +18,7 @@ PanelWindow {
 
     // Shown only on the focused monitor.
     readonly property bool onFocusedMonitor:
-        (Hyprland.focusedMonitor?.name ?? "") === (win.modelData?.name ?? "")
+        Wm.isFocused(win.modelData)
     color: "transparent"
     visible: Config.notificationsEnabled && Notifs.popups.length > 0 && onFocusedMonitor
     WlrLayershell.layer: WlrLayer.Overlay

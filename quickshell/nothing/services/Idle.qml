@@ -4,6 +4,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import ".."
+import "../services"
 
 // Drives hypridle, started by hypr/hyprland/execs.lua. systemd is not
 // used: stopping a unit would do nothing, there is none.
@@ -39,6 +40,12 @@ Singleton {
     // from the session and does not inherit NOTHING_ROOT.
     readonly property string lockCmd: Quickshell.shellPath("../../scripts/lock.sh")
 
+    // hypridle under Hyprland; elsewhere swayidle, fed the same file by
+    // scripts/idle-wl.sh.
+    readonly property string daemonName: Wm.hypr ? "hypridle" : "swayidle"
+    readonly property string daemonCmd: Wm.hypr ? "hypridle -c"
+        : "'" + Quickshell.shellPath("../../scripts/idle-wl.sh") + "'"
+
     function listener(timeout: int, on: string, off: string): string {
         // 0 is never, for every one of them: the listener is simply not
         // written, which is how hypridle spells "do not".
@@ -70,8 +77,8 @@ Singleton {
                            "qs -p '" + Quickshell.shellDir + "' ipc call screensaver show",
                            "qs -p '" + Quickshell.shellDir + "' ipc call screensaver hide");
         s += root.listener(Config.idleOff,
-                           "hyprctl dispatch 'hl.dsp.dpms({ action = \"disable\" })'",
-                           "hyprctl dispatch 'hl.dsp.dpms({ action = \"enable\" })'");
+                           Wm.hypr ? "hyprctl dispatch 'hl.dsp.dpms({ action = \"disable\" })'" : "wlopm --off '*'",
+                           Wm.hypr ? "hyprctl dispatch 'hl.dsp.dpms({ action = \"enable\" })'" : "wlopm --on '*'");
         s += root.listener(Config.idleSuspend,
                            "systemctl suspend || loginctl suspend", "");
         return s;
@@ -128,12 +135,12 @@ Singleton {
         // Both were started from the same config, so keeping either one
         // is correct.
         restarter.command = ["sh", "-c",
-            'pkill -x hypridle 2>/dev/null; '
-            + 'i=0; while pgrep -x hypridle >/dev/null && [ $i -lt 30 ]; do '
+            'pkill -x ' + root.daemonName + ' 2>/dev/null; '
+            + 'i=0; while pgrep -x ' + root.daemonName + ' >/dev/null && [ $i -lt 30 ]; do '
             + 'sleep 0.1; i=$((i+1)); done; '
-            + 'setsid -f hypridle -c "$0" >/dev/null 2>&1; '
+            + 'setsid -f ' + root.daemonCmd + ' "$0" >/dev/null 2>&1; '
             + 'sleep 0.6; '
-            + 'pgrep -x hypridle | head -n -1 | xargs -r kill 2>/dev/null; '
+            + 'pgrep -x ' + root.daemonName + ' | head -n -1 | xargs -r kill 2>/dev/null; '
             + 'exit 0',
             root.config];
         restarter.running = false;
@@ -150,9 +157,9 @@ Singleton {
         id: watchdog
         quiet: true
         command: ["sh", "-c",
-            'pgrep -x hypridle >/dev/null && exit 0; '
-            + 'command -v hypridle >/dev/null || exit 0; '
-            + 'setsid -f hypridle -c "$0" >/dev/null 2>&1',
+            'pgrep -x ' + root.daemonName + ' >/dev/null && exit 0; '
+            + 'command -v ' + root.daemonName + ' >/dev/null || exit 0; '
+            + 'setsid -f ' + root.daemonCmd + ' "$0" >/dev/null 2>&1',
             root.config]
     }
 

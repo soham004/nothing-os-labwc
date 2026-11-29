@@ -38,6 +38,10 @@ Singleton {
     // The fallback covers a client that refuses to close and leaves
     // Hyprland stuck: without it the screen stays frozen on the dead session.
     function logout(): void {
+        if (!Wm.hypr) {
+            root.run("labwc --exit");
+            return;
+        }
         root.run("hyprctl dispatch 'hl.dsp.exit()'; sleep 3;"
                + " pgrep -x Hyprland >/dev/null && pkill -x Hyprland");
     }
@@ -67,7 +71,7 @@ Singleton {
     function reloadAll(): void {
         if (Lock.locked)
             return;
-        root.run("hyprctl reload");
+        root.run(Wm.hypr ? "hyprctl reload" : "labwc --reconfigure");
         Quickshell.reload(true);
     }
 }

@@ -134,9 +134,10 @@ Singleton {
         readonly property int iconM: root.px(13)
         readonly property int iconL: root.px(16)
 
-        readonly property int dock:     root.px(46)
-        readonly property int dockSlot: root.px(34)
-        readonly property int dockIcon: root.px(20)
+        // The dock has its own size on top of the interface scale.
+        readonly property int dock:     root.px(46 * Config.dockSize)
+        readonly property int dockSlot: root.px(34 * Config.dockSize)
+        readonly property int dockIcon: root.px(20 * Config.dockSize)
 
         readonly property int panel:    root.px(520)
         readonly property int settings: root.px(560)

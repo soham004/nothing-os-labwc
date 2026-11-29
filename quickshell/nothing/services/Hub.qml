@@ -61,6 +61,14 @@ Singleton {
     // Sessions: the windows whose class matches the watch list.
     readonly property var sessions: {
         const out = [];
+        if (!Wm.hypr) {
+            for (const t of Wm.toplevels) {
+                const c = String(t.appId ?? "").toLowerCase();
+                if (c !== "" && root.isGameClass(c))
+                    out.push({ address: "", class: c, title: t.title ?? "" });
+            }
+            return out;
+        }
         for (const t of (Hyprland.toplevels?.values ?? [])) {
             const c = String(t.lastIpcObject?.class ?? "").toLowerCase();
             if (c === "" || !root.isGameClass(c)) continue;

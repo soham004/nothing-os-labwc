@@ -13,7 +13,7 @@ PanelWindow {
     required property var modelData
 
     readonly property bool onFocusedMonitor:
-        (Hyprland.focusedMonitor?.name ?? "") === (win.modelData?.name ?? "")
+        Wm.isFocused(win.modelData)
 
     screen: modelData
     color: "transparent"

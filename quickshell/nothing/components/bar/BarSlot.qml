@@ -74,7 +74,7 @@ Loader {
         case "recording": return Recorder.recording;
         case "caffeine":  return Idle.inhibited;
         case "drives":    return Drives.mounted.length > 0;
-        case "window":    return (Hyprland.activeToplevel?.title ?? "") !== "";
+        case "window":    return (Wm.activeTitle) !== "";
         default:          return true;
         }
     }
@@ -191,7 +191,7 @@ Loader {
         NText {
             Layout.alignment: Qt.AlignVCenter
             Layout.maximumWidth: Theme.px(220)
-            text: Hyprland.activeToplevel?.title ?? ""
+            text: Wm.activeTitle
             visible: text !== ""
             color: Theme.c.onDim
             elide: Text.ElideRight

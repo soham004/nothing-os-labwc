@@ -1,0 +1,194 @@
+<?xml version="1.0"?>
+<!--
+  Nought on labwc - a stacking (floating) session for the Nothing shell.
+  Generated from labwc/rc.xml.in by scripts/install-labwc.sh; @ROOT@ is
+  the rice root (~/.config once installed). Edit freely, then
+  run "labwc -r" (or press CTRL+SUPER+R).
+
+  The binds mirror hypr/hyprland/keybinds.lua where a stacking WM has an
+  equivalent; tiling-only binds (split ratio, columns) have none.
+-->
+<labwc_config>
+
+  <core>
+    <decoration>server</decoration>
+    <gap>0</gap>
+    <adaptiveSync>no</adaptiveSync>
+    <reuseOutputMode>yes</reuseOutputMode>
+  </core>
+
+  <placement>
+    <policy>cascade</policy>
+  </placement>
+
+  <theme>
+    <name>Nothing</name>
+    <cornerRadius>10</cornerRadius>
+    <keepBorder>yes</keepBorder>
+    <dropShadows>yes</dropShadows>
+    <titlebar>
+      <layout>icon:iconify,max,close</layout>
+      <showTitle>yes</showTitle>
+    </titlebar>
+    <font place="ActiveWindow"><name>Inter</name><size>10</size><weight>Bold</weight></font>
+    <font place="InactiveWindow"><name>Inter</name><size>10</size></font>
+    <font place="MenuItem"><name>Inter</name><size>10</size></font>
+    <font place="OnScreenDisplay"><name>Inter</name><size>10</size></font>
+  </theme>
+
+  <windowSwitcher preview="yes" outlines="yes" unshade="yes">
+    <osd show="yes" style="thumbnail" output="focused" thumbnailLabelFormat="%T" />
+    <fields>
+      <field content="icon" width="5%" />
+      <field content="title" width="95%" />
+    </fields>
+  </windowSwitcher>
+
+  <desktops number="4" popupTime="0" prefix="" />
+
+  <snapping>
+    <range inner="10" outer="10" />
+    <cornerRange>50</cornerRange>
+    <overlay enabled="yes"><delay inner="300" outer="300" /></overlay>
+    <topMaximize>yes</topMaximize>
+  </snapping>
+
+  <focus>
+    <followMouse>no</followMouse>
+    <raiseOnFocus>no</raiseOnFocus>
+  </focus>
+
+  <keyboard>
+    <repeatRate>30</repeatRate>
+    <repeatDelay>300</repeatDelay>
+
+    <!-- ── Windows (stacking) ───────────────────────────────────── -->
+    <keybind key="A-Tab"><action name="NextWindow" /></keybind>
+    <keybind key="A-S-Tab"><action name="PreviousWindow" /></keybind>
+    <keybind key="A-F4"><action name="Close" /></keybind>
+    <keybind key="W-q"><action name="Close" /></keybind>
+    <keybind key="W-d"><action name="ToggleMaximize" /></keybind>
+    <keybind key="W-S-f"><action name="ToggleMaximize" /></keybind>
+    <keybind key="W-f"><action name="ToggleFullscreen" /></keybind>
+    <keybind key="W-h"><action name="Iconify" /></keybind>
+    <keybind key="W-S-A-p"><action name="ToggleAlwaysOnTop" /></keybind>
+    <keybind key="W-A-space"><action name="ShowMenu" menu="client-menu" atCursor="no" /></keybind>
+    <keybind key="W-Left"><action name="SnapToEdge" direction="left" combine="yes" /></keybind>
+    <keybind key="W-Right"><action name="SnapToEdge" direction="right" combine="yes" /></keybind>
+    <keybind key="W-Up"><action name="SnapToEdge" direction="up" combine="yes" /></keybind>
+    <keybind key="W-Down"><action name="SnapToEdge" direction="down" combine="yes" /></keybind>
+    <keybind key="W-S-Left"><action name="MoveToEdge" direction="left" /></keybind>
+    <keybind key="W-S-Right"><action name="MoveToEdge" direction="right" /></keybind>
+    <keybind key="W-S-Up"><action name="MoveToEdge" direction="up" /></keybind>
+    <keybind key="W-S-Down"><action name="MoveToEdge" direction="down" /></keybind>
+    <keybind key="W-c"><action name="AutoPlace" /></keybind>
+
+    <!-- ── Workspaces ───────────────────────────────────────────── -->
+    <keybind key="W-1"><action name="GoToDesktop" to="1" /></keybind>
+    <keybind key="W-2"><action name="GoToDesktop" to="2" /></keybind>
+    <keybind key="W-3"><action name="GoToDesktop" to="3" /></keybind>
+    <keybind key="W-4"><action name="GoToDesktop" to="4" /></keybind>
+    <keybind key="W-A-1"><action name="SendToDesktop" to="1" follow="no" /></keybind>
+    <keybind key="W-A-2"><action name="SendToDesktop" to="2" follow="no" /></keybind>
+    <keybind key="W-A-3"><action name="SendToDesktop" to="3" follow="no" /></keybind>
+    <keybind key="W-A-4"><action name="SendToDesktop" to="4" follow="no" /></keybind>
+    <keybind key="C-W-Left"><action name="GoToDesktop" to="left" wrap="yes" /></keybind>
+    <keybind key="C-W-Right"><action name="GoToDesktop" to="right" wrap="yes" /></keybind>
+    <keybind key="W-Prior"><action name="GoToDesktop" to="left" wrap="yes" /></keybind>
+    <keybind key="W-Next"><action name="GoToDesktop" to="right" wrap="yes" /></keybind>
+    <keybind key="W-S-Prior"><action name="SendToDesktop" to="left" wrap="yes" /></keybind>
+    <keybind key="W-S-Next"><action name="SendToDesktop" to="right" wrap="yes" /></keybind>
+
+    <!-- ── Apps ─────────────────────────────────────────────────── -->
+    <keybind key="W-Return"><action name="Execute" command="kitty" /></keybind>
+    <keybind key="W-t"><action name="Execute" command="kitty" /></keybind>
+    <keybind key="C-A-t"><action name="Execute" command="kitty" /></keybind>
+    <keybind key="W-e"><action name="Execute" command="dolphin" /></keybind>
+    <keybind key="W-w"><action name="Execute" command="@ROOT@/scripts/open-default.sh web xdg-open https://" /></keybind>
+    <keybind key="C-W-v"><action name="Execute" command="pavucontrol-qt" /></keybind>
+
+    <!-- ── The Nothing shell ────────────────────────────────────── -->
+    <!-- SUPER tapped alone opens the launcher, as on Hyprland. -->
+    <keybind key="Super_L" onRelease="yes"><action name="Execute" command="@IPC@ launcher toggle" /></keybind>
+    <keybind key="W-r"><action name="Execute" command="@IPC@ launcher toggle" /></keybind>
+    <keybind key="W-Tab"><action name="Execute" command="@IPC@ launcher toggle" /></keybind>
+    <keybind key="W-v"><action name="Execute" command="@IPC@ clipboard toggle" /></keybind>
+    <keybind key="W-period"><action name="Execute" command="@IPC@ emoji toggle" /></keybind>
+    <keybind key="W-n"><action name="Execute" command="@IPC@ bar toggle" /></keybind>
+    <keybind key="W-b"><action name="Execute" command="@IPC@ notifications toggle" /></keybind>
+    <keybind key="W-i"><action name="Execute" command="@IPC@ settings toggle" /></keybind>
+    <keybind key="W-a"><action name="Execute" command="@IPC@ essential toggle" /></keybind>
+    <keybind key="W-A-a"><action name="Execute" command="@IPC@ apps toggle" /></keybind>
+    <keybind key="W-g"><action name="Execute" command="@IPC@ game toggle" /></keybind>
+    <keybind key="W-A-g"><action name="Execute" command="@IPC@ game mode" /></keybind>
+    <keybind key="W-A-x"><action name="Execute" command="@IPC@ game crosshair" /></keybind>
+    <keybind key="W-slash"><action name="Execute" command="@IPC@ cheatsheet toggle" /></keybind>
+    <keybind key="W-S-t"><action name="Execute" command="@IPC@ wallpaperpicker toggle" /></keybind>
+    <keybind key="W-A-w"><action name="Execute" command="@IPC@ wallpaper next" /></keybind>
+    <keybind key="W-p"><action name="Execute" command="@IPC@ displays toggle" /></keybind>
+    <keybind key="W-A-b"><action name="Execute" command="@IPC@ nightlight toggle" /></keybind>
+    <keybind key="W-A-i"><action name="Execute" command="@IPC@ caffeine toggle" /></keybind>
+    <keybind key="C-S-Escape"><action name="Execute" command="@IPC@ settings processes" /></keybind>
+    <keybind key="W-S-g"><action name="Execute" command="@IPC@ glyph next" /></keybind>
+    <keybind key="W-A-l"><action name="Execute" command="@IPC@ nothing toggle" /></keybind>
+    <keybind key="W-Escape"><action name="Execute" command="@IPC@ session toggle" /></keybind>
+    <keybind key="C-A-Delete"><action name="Execute" command="@IPC@ session toggle" /></keybind>
+    <keybind key="C-W-r">
+      <action name="Reconfigure" />
+      <action name="Execute" command="@IPC@ shell reload" />
+    </keybind>
+
+    <!-- ── Session ──────────────────────────────────────────────── -->
+    <keybind key="W-l" allowWhenLocked="no"><action name="Execute" command="@ROOT@/scripts/lock.sh" /></keybind>
+    <keybind key="W-S-l"><action name="Execute" command="sh -c 'systemctl suspend || loginctl suspend'" /></keybind>
+
+    <!-- ── Capture ──────────────────────────────────────────────── -->
+    <keybind key="W-S-s"><action name="Execute" command="@IPC@ screenshot region" /></keybind>
+    <keybind key="C-S-s"><action name="Execute" command="@IPC@ screenshot region" /></keybind>
+    <keybind key="W-S-x"><action name="Execute" command="@IPC@ screenshot ocr" /></keybind>
+    <keybind key="Print"><action name="Execute" command="@IPC@ screenshot screen" /></keybind>
+    <keybind key="C-Print"><action name="Execute" command="@IPC@ screenshot save" /></keybind>
+    <keybind key="W-S-a"><action name="Execute" command="@IPC@ lens search" /></keybind>
+    <keybind key="W-A-n"><action name="Execute" command="@IPC@ song toggle" /></keybind>
+    <keybind key="W-S-r"><action name="Execute" command="@IPC@ record region" /></keybind>
+    <keybind key="C-A-r"><action name="Execute" command="@IPC@ record toggle" /></keybind>
+    <keybind key="W-S-A-r"><action name="Execute" command="@IPC@ record sound" /></keybind>
+
+    <!-- ── Media keys (work on the lock screen too) ─────────────── -->
+    <keybind key="XF86AudioRaiseVolume" allowWhenLocked="yes"><action name="Execute" command="wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 2%+" /></keybind>
+    <keybind key="XF86AudioLowerVolume" allowWhenLocked="yes"><action name="Execute" command="wpctl set-volume @DEFAULT_AUDIO_SINK@ 2%-" /></keybind>
+    <keybind key="XF86AudioMute" allowWhenLocked="yes"><action name="Execute" command="wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle" /></keybind>
+    <keybind key="XF86AudioMicMute" allowWhenLocked="yes"><action name="Execute" command="wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle" /></keybind>
+    <keybind key="W-S-m" allowWhenLocked="yes"><action name="Execute" command="wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle" /></keybind>
+    <keybind key="W-A-m" allowWhenLocked="yes"><action name="Execute" command="wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle" /></keybind>
+    <keybind key="XF86MonBrightnessUp" allowWhenLocked="yes"><action name="Execute" command="@IPC@ brightness up" /></keybind>
+    <keybind key="XF86MonBrightnessDown" allowWhenLocked="yes"><action name="Execute" command="@IPC@ brightness down" /></keybind>
+    <keybind key="XF86KbdBrightnessUp" allowWhenLocked="yes"><action name="Execute" command="@IPC@ brightness kbdUp" /></keybind>
+    <keybind key="XF86KbdBrightnessDown" allowWhenLocked="yes"><action name="Execute" command="@IPC@ brightness kbdDown" /></keybind>
+    <keybind key="XF86KbdLightOnOff" allowWhenLocked="yes"><action name="Execute" command="@IPC@ brightness kbdUp" /></keybind>
+    <keybind key="XF86AudioPlay" allowWhenLocked="yes"><action name="Execute" command="playerctl play-pause" /></keybind>
+    <keybind key="XF86AudioPause" allowWhenLocked="yes"><action name="Execute" command="playerctl play-pause" /></keybind>
+    <keybind key="XF86AudioNext" allowWhenLocked="yes"><action name="Execute" command="playerctl next" /></keybind>
+    <keybind key="XF86AudioPrev" allowWhenLocked="yes"><action name="Execute" command="playerctl previous" /></keybind>
+    <keybind key="W-S-p" allowWhenLocked="yes"><action name="Execute" command="playerctl play-pause" /></keybind>
+    <keybind key="W-S-n" allowWhenLocked="yes"><action name="Execute" command="playerctl next" /></keybind>
+    <keybind key="W-S-b" allowWhenLocked="yes"><action name="Execute" command="playerctl previous" /></keybind>
+  </keyboard>
+
+  <mouse>
+    <default />
+  </mouse>
+
+  <libinput>
+    <device category="touchpad">
+      <tap>yes</tap>
+      <naturalScroll>yes</naturalScroll>
+      <disableWhileTyping>yes</disableWhileTyping>
+      <clickMethod>clickfinger</clickMethod>
+    </device>
+    <device category="default">
+      <naturalScroll>no</naturalScroll>
+    </device>
+  </libinput>
+
+</labwc_config>

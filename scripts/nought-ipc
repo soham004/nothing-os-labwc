@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# nought-ipc <target> <function> [args...]
+# Call into the running Nothing shell. Used by labwc keybinds (rc.xml), the
+# labwc equivalent of variables.lua's ipc() helper for Hyprland.
+ROOT="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)"
+exec qs -p "$ROOT/quickshell/nothing" ipc call "$@"

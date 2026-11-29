@@ -13,6 +13,7 @@ Singleton {
     id: root
 
     readonly property bool available: probe.found
+    readonly property string sunset: Quickshell.shellPath("../../scripts/sunset.sh")
     property bool active: false
     property bool dndHeld: false
 
@@ -44,7 +45,7 @@ Singleton {
         id: probe
         property bool found: false
         running: true
-        command: ["sh", "-c", "command -v hyprsunset >/dev/null 2>&1 && echo yes"]
+        command: ["sh", "-c", "{ [ -n \"$HYPRLAND_INSTANCE_SIGNATURE\" ] && command -v hyprsunset || command -v gammastep; } >/dev/null 2>&1 && echo yes"]
         stdout: StdioCollector {
             onStreamFinished: {
                 probe.found = text.trim() === "yes";
@@ -61,9 +62,7 @@ Singleton {
     function ensureDaemon(): void {
         const args = root.active
             ? ["-t", String(root.kelvin)] : ["-i"];
-        Quickshell.execDetached(["sh", "-c",
-            "pidof hyprsunset >/dev/null || nohup hyprsunset \"$@\" >/dev/null 2>&1 &",
-            "hyprsunset"].concat(args));
+        Quickshell.execDetached([root.sunset, "start"].concat(args));
     }
 
     // The temperature actually used: the setting, clamped to the range the
@@ -146,12 +145,12 @@ Singleton {
             // 6500 K, which is close to neutral but not neutral.
             if (root.active) {
                 Quickshell.execDetached([
-                    "hyprctl", "hyprsunset", "temperature", String(root.kelvin)
+                    root.sunset, "temperature", String(root.kelvin)
                 ]);
             } else {
-                Quickshell.execDetached(["hyprctl", "hyprsunset", "identity"]);
+                Quickshell.execDetached([root.sunset, "identity"]);
             }
-            Quickshell.execDetached(["hyprctl", "hyprsunset", "gamma", String(root.gamma)]);
+            Quickshell.execDetached([root.sunset, "gamma", String(root.gamma)]);
             check.restart();
         }
     }
@@ -159,7 +158,7 @@ Singleton {
     Timer {
         id: gammaSend
         interval: 40
-        onTriggered: Quickshell.execDetached(["hyprctl", "hyprsunset", "gamma", String(root.gamma)])
+        onTriggered: Quickshell.execDetached([root.sunset, "gamma", String(root.gamma)])
     }
 
     // ── What the daemon says ──────────────────────────────────────────
@@ -175,7 +174,7 @@ Singleton {
 
     readonly property string status: {
         if (!root.available)
-            return "hyprsunset is not installed";
+            return Wm.hypr ? "hyprsunset is not installed" : "gammastep is not installed";
         if (!root.checked)
             return "";
         if (!root.daemonUp)
@@ -196,9 +195,7 @@ Singleton {
         quiet: true
         // Three answers, one per line. A constant script: nothing in it
         // comes from a setting.
-        command: ["sh", "-c",
-            "hyprctl hyprsunset temperature; echo; hyprctl hyprsunset identity get; echo; hyprctl hyprsunset gamma; echo",
-            "hyprsunset-status"]
+        command: [root.sunset, "status"]
         stdout: StdioCollector {
             onStreamFinished: root.readStatus(text)
         }

@@ -37,7 +37,7 @@ PanelWindow {
     readonly property real offX: mon?.x ?? (modelData?.x ?? 0)
     readonly property real offY: mon?.y ?? (modelData?.y ?? 0)
     readonly property bool onFocusedMonitor:
-        (Hyprland.focusedMonitor?.name ?? "") === (win.modelData?.name ?? "")
+        Wm.isFocused(win.modelData)
 
     property real startX: 0
     property real startY: 0
@@ -112,7 +112,7 @@ PanelWindow {
         hovered = null;
         imageRegions = [];
         if (visible) {
-            Hyprland.refreshToplevels();
+            Wm.refreshToplevels();
             if (win.shotPick)
                 detect.kick();
         } else {

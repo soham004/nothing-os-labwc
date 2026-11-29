@@ -30,6 +30,22 @@ SettingsPage {
         }
 
         SettingRow {
+            key: "dockSize"
+            label: "Dock size"
+            hint: "Icons and slots, on top of the interface size"
+            DotSlider {
+                implicitWidth: Theme.px(180)
+                count: 11
+                value: (Config.dockSize - 1) / 1.0
+                display: Math.round(Config.dockSize * 100) + " %"
+                onMoved: (v) => {
+                    Config.dockSize = Math.round((1 + v * 1.0) * 10) / 10;
+                    Config.save();
+                }
+            }
+        }
+
+        SettingRow {
             key: "dockAutoHide"
             label: "Auto hide"
             hint: "Shown on an empty workspace, hidden when a window is open - hover the bottom edge to bring it back"

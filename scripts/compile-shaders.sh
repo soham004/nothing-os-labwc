@@ -9,6 +9,8 @@ OUT="$FRAG.qsb"
 QSB=""
 if [[ -x /usr/lib/qt6/bin/qsb ]]; then
     QSB=/usr/lib/qt6/bin/qsb
+elif [[ -x /usr/lib64/qt6/bin/qsb ]]; then
+    QSB=/usr/lib64/qt6/bin/qsb
 elif command -v qsb >/dev/null 2>&1; then
     QSB=qsb
 else

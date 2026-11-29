@@ -142,6 +142,13 @@ Singleton {
         if (root.isChat(entry)) {
             aliases.push("vesktop", "discord", "vesktop.exe", "discord.exe");
         }
+        if (!Wm.hypr) {
+            for (const a of aliases)
+                if (Wm.focusAppId(a))
+                    return;
+            Apps.launch(id);
+            return;
+        }
         const tops = Hyprland.toplevels?.values ?? [];
         for (let i = 0; i < tops.length; i++) {
             const c = String(tops[i]?.lastIpcObject?.class ?? "").toLowerCase();

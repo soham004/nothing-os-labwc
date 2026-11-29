@@ -384,6 +384,6 @@ SettingsPage {
             Theme.px(80) + n * Theme.px(28),
             Theme.px(80) + n * Theme.px(28),
             Theme.px(meta.w), Theme.px(meta.h),
-            Hyprland.focusedMonitor?.name ?? "");
+            Wm.focusedScreenName);
     }
 }

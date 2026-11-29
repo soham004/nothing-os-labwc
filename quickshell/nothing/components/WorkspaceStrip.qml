@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Hyprland
 import ".."
+import "../services"
 
 // Workspaces in the bar.
 // On the special workspace, the strip announces it and only returns to
@@ -11,8 +12,10 @@ Item {
 
     property string monitorName: ""
 
-    readonly property int count: Math.max(1, Config.workspaceCount)
-    readonly property int focusedId: Hyprland.focusedWorkspace?.id ?? 1
+    readonly property int count: Wm.hypr
+        ? Math.max(1, Config.workspaceCount)
+        : Math.max(1, Wm.workspaceCount)
+    readonly property int focusedId: Wm.activeWorkspace
 
     // The strip shows `count` consecutive numbers starting here - 1 as
     // long as the focused workspace fits in that range, otherwise just
@@ -38,7 +41,7 @@ Item {
     }
 
     Component.onCompleted: {
-        Hyprland.refreshToplevels();
+        Wm.refreshToplevels();
         const mon = (Hyprland.monitors?.values ?? [])
             .find(m => m.name === root.monitorName);
         const sp = mon?.lastIpcObject?.specialWorkspace ?? null;
@@ -146,7 +149,7 @@ Item {
     Timer {
         id: toplevelRefresh
         interval: 80
-        onTriggered: Hyprland.refreshToplevels()
+        onTriggered: Wm.refreshToplevels()
     }
 
     Connections {
@@ -345,12 +348,10 @@ Item {
             // Hyprland >= 0.56 evaluates dispatches as Lua: the classic
             // syntax ("workspace 3") fails to parse and does nothing.
             const wsId = root.startId + i;
-            if (m.button === Qt.RightButton)
-                Hyprland.dispatch(`hl.dsp.window.move({ workspace = ${wsId} })`);
-            else
-                // gotoWorkspaceSafe first closes the special workspace, otherwise
-                // it would stay shown on top and nothing would appear to move.
-                Hyprland.dispatch(`gotoWorkspaceSafe(${wsId})`);
+            if (m.button === Qt.RightButton) {
+                if (Wm.hypr) Hyprland.dispatch(`hl.dsp.window.move({ workspace = ${wsId} })`);
+            } else
+                Wm.gotoWorkspace(wsId);
         }
     }
 }

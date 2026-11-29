@@ -1,0 +1,27 @@
+# Nought on labwc - read by labwc only, never by the GNOME session.
+NOTHING_ROOT=@ROOT@
+XDG_CURRENT_DESKTOP=labwc:wlroots
+XDG_SESSION_DESKTOP=labwc
+XDG_SESSION_TYPE=wayland
+
+XCURSOR_THEME=Bibata-Modern-Classic
+XCURSOR_SIZE=24
+
+# Qt / KDE apps (Dolphin) take the Nothing colours from kdeglobals.
+QT_QPA_PLATFORM=wayland;xcb
+QT_QPA_PLATFORMTHEME=kde
+QT_WAYLAND_DISABLE_WINDOWDECORATION=1
+XDG_MENU_PREFIX=plasma-
+
+# GTK apps get the Nothing GTK theme here only; GNOME keeps its own.
+GTK_THEME=Nothing
+
+# Inter for sans-serif, JetBrainsMono Nerd Font for monospace, this
+# session only (includes the system fontconfig, then the rice's rules).
+FONTCONFIG_FILE=@ROOT@/labwc/fonts.conf
+
+GDK_BACKEND=wayland,x11
+MOZ_ENABLE_WAYLAND=1
+ELECTRON_OZONE_PLATFORM_HINT=auto
+SDL_VIDEODRIVER=wayland,x11
+_JAVA_AWT_WM_NONREPARENTING=1

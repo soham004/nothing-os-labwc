@@ -514,7 +514,7 @@ ShellRoot {
         target: "wallpaper"
         function set(path: string): void { Wallpapers.set(path, ""); }
         function setOn(path: string, screen: string): void { Wallpapers.set(path, screen); }
-        function setHere(path: string): void { Wallpapers.set(path, Hyprland.focusedMonitor?.name ?? ""); }
+        function setHere(path: string): void { Wallpapers.set(path, Wm.focusedScreenName); }
         function next(): void { Wallpapers.next(); }
         function folder(path: string): void { Config.wallpaperFolder = path; Config.save(); }
         function current(): string { return Config.wallpaper; }
@@ -607,6 +607,8 @@ ShellRoot {
         target: "brightness"
         function up(): void { Brightness.up(); }
         function down(): void { Brightness.down(); }
+        function kbdUp(): void { Brightness.kbdUp(); }
+        function kbdDown(): void { Brightness.kbdDown(); }
     }
 
     // ── Global shortcuts ──────────────────────────────────────────────

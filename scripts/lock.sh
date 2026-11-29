@@ -44,5 +44,6 @@ is_secure "$SHELLDIR" && exit 0
 # Deliberately loud, and through the compositor: the notification server
 # lives in the shell, which is the part that just failed.
 echo "nothing: neither the shell nor the fallback locked, the session is NOT locked" >&2
-hyprctl notify 0 15000 "rgb(ff4444)" "Lock failed: the session is NOT locked" >/dev/null 2>&1
+hyprctl notify 0 15000 "rgb(ff4444)" "Lock failed: the session is NOT locked" >/dev/null 2>&1 \
+    || notify-send -u critical "Lock failed" "The session is NOT locked" >/dev/null 2>&1
 exit 1

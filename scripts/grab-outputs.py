@@ -30,10 +30,20 @@ def main() -> int:
     os.umask(0o077)
     if not private_dir(OUT):
         return 1
-    try:
-        mon = json.loads(subprocess.check_output(["hyprctl", "-j", "monitors"]))
-    except (OSError, json.JSONDecodeError):
-        return 1
+    # Hyprland first; any other wlroots compositor (labwc) through
+    # wlr-randr, keeping only the outputs that are switched on.
+    mon = None
+    if os.environ.get("HYPRLAND_INSTANCE_SIGNATURE"):
+        try:
+            mon = json.loads(subprocess.check_output(["hyprctl", "-j", "monitors"]))
+        except (OSError, subprocess.CalledProcessError, json.JSONDecodeError):
+            mon = None
+    if mon is None:
+        try:
+            mon = [o for o in json.loads(subprocess.check_output(["wlr-randr", "--json"]))
+                   if o.get("enabled")]
+        except (OSError, subprocess.CalledProcessError, json.JSONDecodeError):
+            return 1
     procs = []
     for m in mon:
         name = m.get("name")

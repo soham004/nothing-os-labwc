@@ -40,7 +40,7 @@ PanelWindow {
     readonly property bool autoHide: Config.dockAutoHide
 
     // monitorFor() is re-run from refreshMonitor() below, called at every
-    // point Hyprland.refreshMonitors() already is (hotplug, DPMS, reload,
+    // point Wm.refreshMonitors() already is (hotplug, DPMS, reload,
     // special-workspace toggle), so the pointer never goes stale. This
     // used to be a reactive binding touching Hyprland.monitors.values to
     // force a dependency, but monitorFor() can itself touch that same
@@ -71,6 +71,8 @@ PanelWindow {
     }
 
     readonly property bool workspaceOccupied: {
+        if (!Wm.hypr)
+            return Wm.windowsOn(win.modelData?.name ?? "").length > 0;
         const ws = win.activeWsId;
         if (ws === 0)
             return false;
@@ -113,7 +115,7 @@ PanelWindow {
     Timer {
         id: toplevelRefresh
         interval: 80
-        onTriggered: Hyprland.refreshToplevels()
+        onTriggered: Wm.refreshToplevels()
     }
 
     Connections {
@@ -128,7 +130,7 @@ PanelWindow {
                 || n === "focusedmon" || n === "focusedmonv2"
                 || n === "monitoradded" || n === "monitoraddedv2"
                 || n === "monitorremoved") {
-                Hyprland.refreshMonitors();
+                Wm.refreshMonitors();
                 win.refreshMonitor();
             }
 
@@ -144,9 +146,9 @@ PanelWindow {
     }
 
     Component.onCompleted: {
-        Hyprland.refreshMonitors();
+        Wm.refreshMonitors();
         win.refreshMonitor();
-        Hyprland.refreshToplevels();
+        Wm.refreshToplevels();
     }
 
     // Safety net: a dropped event would otherwise leave the dock stuck
@@ -156,9 +158,9 @@ PanelWindow {
         interval: 5000
         repeat: true
         onTriggered: {
-            Hyprland.refreshMonitors();
+            Wm.refreshMonitors();
             win.refreshMonitor();
-            Hyprland.refreshToplevels();
+            Wm.refreshToplevels();
         }
     }
 
@@ -200,6 +202,11 @@ PanelWindow {
 
     readonly property var openClasses: {
         const out = {};
+        if (!Wm.hypr) {
+            for (const id in Wm.byAppId)
+                out[id] = id;
+            return out;
+        }
         for (const t of (Hyprland.toplevels?.values ?? [])) {
             const c = t.lastIpcObject?.class;
             const address = String(t.lastIpcObject?.address ?? "");
@@ -573,7 +580,9 @@ PanelWindow {
                             hoverEnabled: true
                             cursorShape: Qt.PointingHandCursor
                             onClicked: {
-                                if (slot.running)
+                                if (slot.running && !Wm.hypr)
+                                    Wm.focusAppId(Apps.classFor(slot.appId));
+                                else if (slot.running)
                                     Hyprland.dispatch(`hl.dsp.focus({ window = "address:${win.openClasses[Apps.classFor(slot.appId)]}" })`);
                                 else
                                     Apps.launch(slot.appId);

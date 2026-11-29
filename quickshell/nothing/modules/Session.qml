@@ -16,7 +16,7 @@ PanelWindow {
 
     // Shown only on the focused monitor.
     readonly property bool onFocusedMonitor:
-        (Hyprland.focusedMonitor?.name ?? "") === (win.modelData?.name ?? "")
+        Wm.isFocused(win.modelData)
     color: "transparent"
     visible: GlobalState.sessionOpen && onFocusedMonitor
     WlrLayershell.layer: WlrLayer.Overlay

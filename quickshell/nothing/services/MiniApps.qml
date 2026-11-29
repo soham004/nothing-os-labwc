@@ -126,8 +126,8 @@ Singleton {
 
     readonly property var desktopCtx: ({
         workspace: Hyprland.focusedWorkspace?.name ?? "",
-        monitor: Hyprland.focusedMonitor?.name ?? "",
-        window: Hyprland.activeToplevel?.title ?? ""
+        monitor: Wm.focusedScreenName,
+        window: Wm.activeTitle
     })
 
     readonly property var vaultCtx: {

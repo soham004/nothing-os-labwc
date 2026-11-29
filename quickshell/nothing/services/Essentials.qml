@@ -153,7 +153,7 @@ Singleton {
     function keyShot(): void {
         captureWait.stop();
         root.catchShot = false;
-        const mon = Hyprland.focusedMonitor?.name ?? "";
+        const mon = Wm.focusedScreenName;
         if (mon === "")
             return;
         if (GlobalState.essentialOpen) {
@@ -276,7 +276,7 @@ Singleton {
         root.catchVoice = false;
         GlobalState.essentialPulse = false;
         root.run(["ingest-voice"]);
-        const mon = Hyprland.focusedMonitor?.name ?? "";
+        const mon = Wm.focusedScreenName;
         root.startPeek(mon);
     }
 

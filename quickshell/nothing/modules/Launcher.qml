@@ -16,7 +16,7 @@ PanelWindow {
 
     // Shown only on the focused monitor.
     readonly property bool onFocusedMonitor:
-        (Hyprland.focusedMonitor?.name ?? "") === (win.modelData?.name ?? "")
+        Wm.isFocused(win.modelData)
     color: "transparent"
     visible: GlobalState.launcherOpen && onFocusedMonitor
         && !Shot.picking && !Recorder.picking
@@ -33,7 +33,7 @@ PanelWindow {
 
     onVisibleChanged: {
         if (visible) {
-            Hyprland.refreshToplevels();
+            Wm.refreshToplevels();
             Essentials.refresh();
             Essentials.probeKey();
             // A query may be imposed by the shortcut that opened the panel
@@ -246,7 +246,8 @@ PanelWindow {
 
                 NLabel {
                     text: win.browsing
-                        ? Config.workspaceCount + " workspaces"
+                        ? (Wm.hypr ? Config.workspaceCount + " workspaces"
+                           : Wm.toplevels.length + (Wm.toplevels.length === 1 ? " window" : " windows"))
                         : win.results.length + " results"
                 }
 
@@ -540,13 +541,28 @@ PanelWindow {
                 visible: win.browsing
                 clip: true
 
-                WorkspaceGrid {
+                Loader {
                     id: grid
                     anchors.centerIn: parent
-                    screenInfo: win.modelData
-                    maxWidth: win.width * 0.86
-                    live: win.visible && win.browsing
-                    onActivated: GlobalState.launcherOpen = false
+                    sourceComponent: Wm.hypr ? hyprGrid : windowList
+                }
+                Component {
+                    id: hyprGrid
+                    WorkspaceGrid {
+                        screenInfo: win.modelData
+                        maxWidth: win.width * 0.86
+                        live: win.visible && win.browsing
+                        onActivated: GlobalState.launcherOpen = false
+                    }
+                }
+                Component {
+                    id: windowList
+                    WindowList {
+                        screenInfo: win.modelData
+                        maxWidth: win.width * 0.86
+                        live: win.visible && win.browsing
+                        onActivated: GlobalState.launcherOpen = false
+                    }
                 }
             }
 

@@ -8,6 +8,11 @@ exec 9>"$RUNTIME_DIR/nothing-lock-watch.lock"
 flock -n 9 || exit 0
 
 compositor_alive() {
+    # labwc exports its own pid to everything it starts.
+    if [ -n "${LABWC_PID:-}" ]; then
+        kill -0 "$LABWC_PID" 2>/dev/null
+        return
+    fi
     [ -z "${HYPRLAND_INSTANCE_SIGNATURE:-}" ] \
         || [ -S "$RUNTIME_DIR/hypr/$HYPRLAND_INSTANCE_SIGNATURE/.socket.sock" ]
 }

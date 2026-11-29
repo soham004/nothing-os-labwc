@@ -1,0 +1,5 @@
+# Nought - labwc theme "Nothing". The colours live in themerc-override
+# (~/.config/labwc), this theme supplies the SVG titlebar buttons, which
+# scale cleanly with the output (labwc's built-in ones are 6px bitmaps).
+window.button.width: 30
+window.button.height: 30

@@ -28,7 +28,7 @@ PanelWindow {
     exclusionMode: ExclusionMode.Ignore
 
     readonly property bool onFocusedMonitor:
-        (Hyprland.focusedMonitor?.name ?? "") === (win.modelData?.name ?? "")
+        Wm.isFocused(win.modelData)
     readonly property bool want: GlobalState.appsOpen && win.onFocusedMonitor
     readonly property bool rightSide: Config.essentialSide === "left"
     readonly property int paneW: Theme.px(400)

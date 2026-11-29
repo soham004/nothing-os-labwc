@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
+<!-- Used only by the labwc session (FONTCONFIG_FILE in labwc/environment). -->
+<fontconfig>
+  <include ignore_missing="yes">/etc/fonts/fonts.conf</include>
+  <include ignore_missing="yes">@ROOT@/labwc/nothing-fonts.conf</include>
+</fontconfig>

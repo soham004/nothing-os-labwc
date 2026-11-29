@@ -67,7 +67,7 @@ PanelWindow {
     readonly property bool hasBatt: (batt?.isLaptopBattery ?? false) && Config.showBattery
     readonly property var trayItems: SystemTray.items?.values ?? []
     readonly property bool onFocusedMonitor:
-        (Hyprland.focusedMonitor?.name ?? "") === (root.modelData?.name ?? "")
+        Wm.isFocused(root.modelData)
 
     // Read once per change rather than in every binding: barZone builds
     // a fresh array each call, and a Repeater model that is a new array
@@ -362,8 +362,31 @@ PanelWindow {
                                         dropLayer.width - bar.edge - width))
     }
 
+    // Off Hyprland there is no focus grab: a transparent sheet under the
+    // bar (it respects the bar's exclusive zone) catches the click outside
+    // and closes whatever the bar has open.
+    PanelWindow {
+        screen: root.modelData
+        visible: !Wm.hypr && bar.onFocusedMonitor
+            && (cc.open || flyout.open || audioFlyout.open || lightFlyout.open)
+        color: "transparent"
+        WlrLayershell.layer: WlrLayer.Top
+        WlrLayershell.namespace: "nothing-dismiss"
+        anchors { top: true; bottom: true; left: true; right: true }
+        MouseArea {
+            anchors.fill: parent
+            acceptedButtons: Qt.AllButtons
+            onPressed: {
+                GlobalState.controlCenterOpen = false;
+                GlobalState.netPanel = "";
+                GlobalState.audioPanel = false;
+                GlobalState.lightPanel = false;
+            }
+        }
+    }
+
     HyprlandFocusGrab {
-        active: (cc.open || flyout.open || audioFlyout.open || lightFlyout.open) && bar.onFocusedMonitor
+        active: !Wm.hypr ? false : (cc.open || flyout.open || audioFlyout.open || lightFlyout.open) && bar.onFocusedMonitor
         windows: [bar, dropLayer]
         onCleared: {
             GlobalState.controlCenterOpen = false;

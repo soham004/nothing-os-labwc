@@ -3,6 +3,7 @@ import Quickshell
 import Quickshell.Wayland
 import Quickshell.Hyprland
 import ".."
+import "../services"
 import "../components"
 
 // Shared base for fullscreen panels (launcher, clipboard, notification
@@ -47,7 +48,7 @@ PanelWindow {
     // The panel is created on every screen but only shown on the one
     // you are working on, rather than always on the primary.
     readonly property bool onFocusedMonitor:
-        (Hyprland.focusedMonitor?.name ?? "") === (win.modelData?.name ?? "")
+        Wm.isFocused(win.modelData)
 
     visible: open && onFocusedMonitor
     WlrLayershell.layer: WlrLayer.Overlay

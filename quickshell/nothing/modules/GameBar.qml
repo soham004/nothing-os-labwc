@@ -19,7 +19,7 @@ PanelWindow {
         && !Recorder.picking && !Recorder.recording
         && !Shot.picking
     readonly property bool onFocusedMonitor:
-        (Hyprland.focusedMonitor?.name ?? "") === (win.modelData?.name ?? "")
+        Wm.isFocused(win.modelData)
     readonly property string screenName: modelData?.name ?? ""
 
     readonly property var widgets: (Config.gameWidgets ?? []).filter(w => {

@@ -88,7 +88,12 @@ capture() {
     local geo=""
     case "$MODE" in
         region) geo="$(slurp -d -b 00000080 -c d71921ff -w 2)" || return 1 ;;
-        window) geo="$(hyprctl -j activewindow | jq -r '"\(.at[0]),\(.at[1]) \(.size[0])x\(.size[1])"')" ;;
+        window)
+            if [[ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]]; then
+                geo="$(hyprctl -j activewindow | jq -r '"\(.at[0]),\(.at[1]) \(.size[0])x\(.size[1])"')"
+            else
+                geo="$(slurp -d -b 00000080 -c d71921ff -w 2)" || return 1
+            fi ;;
     esac
     if [[ -n "$geo" ]]; then grim -g "$geo" "$FILE"; else grim "$FILE"; fi
 }

@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Nought (labwc)
+Comment=The Nothing shell on labwc, a stacking Wayland compositor
+Exec=labwc
+Type=Application
+DesktopNames=labwc;wlroots
